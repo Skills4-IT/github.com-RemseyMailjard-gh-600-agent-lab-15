@@ -15,7 +15,7 @@ Bepaal voor iedere vergoeding het goedkeuringsniveau op basis van het uit te ker
 
 1. Laat een developer dit plan goedkeuren voordat de uitvoering begint.
 2. Voeg in `test/vergoeding.test.js` tests toe voor de grens, aftopping, afronding en het kilometerpad zoals hieronder beschreven.
-3. Exporteer in `src/vergoeding/tarieven.js` een constante voor de goedkeuringsdrempel van € 250,00.
+3. Exporteer in `src/vergoeding/tarieven.js` de constante `GOEDKEURING_DREMPEL` voor de goedkeuringsdrempel van € 250,00.
 4. Gebruik in `src/vergoeding/bereken.js` die constante om na aftopping en afronding `manager` te kiezen bij een bedrag strikt boven de drempel en anders `teamleider`. Voeg `goedkeuring` toe aan `opbouw` in beide resultaatpaden, zonder bestaande velden of berekeningen te wijzigen.
 5. Draai de gerichte tests en daarna `npm run check`. Beschrijf in de implementatie-PR de wijziging, testresultaten en aandachtspunten voor review, met verwijzing naar issue #2.
 
@@ -26,8 +26,9 @@ Voeg met `node:test` en `node:assert/strict` ten minste deze controles toe:
 - OV van € 250,00: `uitTeKeren` is 250 en `opbouw.goedkeuring` is `teamleider`.
 - OV van € 250,01: `uitTeKeren` is 250,01 en `opbouw.goedkeuring` is `manager`.
 - Hotel van € 300,00: `uitTeKeren` is 250, `opbouw.afgetopt` is `true` en `opbouw.goedkeuring` is `teamleider`.
+- Opleiding van € 1.000,00: `uitTeKeren` is 1000 en `opbouw.goedkeuring` is `manager`.
 - OV-bedragen die na afronding respectievelijk € 250,00 en € 250,01 opleveren: controleer dat het goedkeuringsniveau het afgeronde resultaat volgt.
-- Een geldige kilometerdeclaratie: controleer dat ook dit resultaat `opbouw.goedkeuring` met waarde `teamleider` bevat en dat de bestaande vergoeding ongewijzigd blijft.
+- Een declaratie van 200 kilometer: `opbouw.vergoedeKilometers` is 150, `uitTeKeren` is 34,50 en `opbouw.goedkeuring` is `teamleider`. Door het huidige maximum van 150 kilometer en tarief van € 0,23 blijven kilometervergoedingen altijd onder de drempel.
 
 Voer eerst `node --test test/vergoeding.test.js` uit; voer na implementatie ook `npm run check` uit voor lint en alle bestaande tests.
 
