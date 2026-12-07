@@ -15,6 +15,12 @@ test('maximaal 150 kilometer per declaratie', () => {
   assert.equal(vergoedeKilometers(200), 150);
 });
 
+test('kilometervergoeding telt alle gereden kilometers mee tot maximaal 150', () => {
+  const vergoeding = berekenVergoeding({ categorie: 'kilometers', kilometers: 10 });
+  assert.equal(vergoeding.opbouw.vergoedeKilometers, 10);
+  assert.equal(vergoeding.uitTeKeren, 2.3);
+});
+
 test('bedrag met een komma wordt goed gelezen', () => {
   assert.equal(parseBedrag('12,50'), 12.5);
 });
