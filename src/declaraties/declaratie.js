@@ -1,6 +1,9 @@
 // Declaraties van medewerkers van Veilig Verzekerd.
 // Opslag in het geheugen: genoeg voor de oefening.
 import { BON_VERPLICHT_BOVEN } from '../vergoeding/tarieven.js';
+import { isGeldigeIban } from './iban.js';
+
+export { isGeldigeIban } from './iban.js';
 
 const declaraties = new Map();
 let volgnummer = 1000;
@@ -56,8 +59,8 @@ function valideer(declaratie) {
   if (!/^P-\d{6}$/.test(declaratie.personeelsnummer ?? '')) {
     throw new DeclaratieFout('Personeelsnummer heeft niet het formaat P-123456.');
   }
-  if (!/^NL\d{2}[A-Z]{4}\d{10}$/.test(declaratie.iban ?? '')) {
-    throw new DeclaratieFout('IBAN heeft niet het formaat NL91ABNA0417164300.');
+  if (!isGeldigeIban(declaratie.iban)) {
+    throw new DeclaratieFout('IBAN is ongeldig.');
   }
   if (typeof declaratie.omschrijving !== 'string' || declaratie.omschrijving.trim().length < 10) {
     throw new DeclaratieFout('Omschrijving moet minimaal 10 tekens zijn.');
