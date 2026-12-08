@@ -39,6 +39,18 @@ Issue (user story)
 2. Ga in je nieuwe repo naar **Actions** > **Oefenissues aanmaken** > **Run workflow**. Je krijgt vier issues.
 3. Lokaal (optioneel): `npm test`. Je hebt Node.js 22 nodig, verder niets.
 
+## US-102 met drie agents in VS Code
+
+Open de repository als workspace, selecteer in VS Code de **Copilot**-harness en start een nieuwe agentsessie. Controleer via **Chat: Open Customizations** of de agents `planner`, `implementer` en `reviewer` en de skill `us-102-loop` zichtbaar zijn. Start de workflow in de chat met:
+
+```text
+/us-102-loop
+```
+
+Geef het daadwerkelijke GitHub-issuenummer door. De planner maakt of controleert het plan; een mens reviewt en merget vervolgens de plan-PR. Geef de link naar die gemergede PR aan de workflow als bewijs en vervolg op een featurebranch. Daarna voeren de implementer en reviewer maximaal drie implementatie- en reviewrondes uit. Bij ontbrekende goedkeuring, onopgeloste bevindingen of niet-uitvoerbare checks stopt de workflow. Controleer in de chat dat de drie genoemde subagents daadwerkelijk worden aangeroepen; een beschrijving van delegatie is geen uitvoering.
+
+De workflow is een instructie aan Copilot, geen deterministische CI-pipeline of technische beveiligingsgrens. Controleer de wijzigingen en testresultaten zelf en laat de implementatie-PR door een mens reviewen. De skill maakt, pusht en merget niet zelfstandig een PR.
+
 ## De app
 
 | Pad | Inhoud |
